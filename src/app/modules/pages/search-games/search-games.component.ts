@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CardComponent } from '../../components/card/card.component';
-import { IGame } from '../../data/test.data';
+import { GAMES } from '../../data/test.data';
 import { Game } from '../../models/game.model';
 
 @Component({
@@ -11,7 +11,5 @@ import { Game } from '../../models/game.model';
   styleUrl: './search-games.component.scss'
 })
 export class SearchGamesComponent {
-games :Game[] =[];
-
-
+games :Game[] = GAMES.map((game) => new Game(game));
 }
