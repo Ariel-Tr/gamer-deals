@@ -1,0 +1,26 @@
+<h1>Welcome to Dealfinder</h1>
+
+<input
+  class="search-input"
+  type="search"
+  #box
+  placeholder="Search games"
+  [value]="search()"
+  (input)="search.set(box.value)"
+/>
+
+<label class="on-sale-toggle">
+  <input
+    type="checkbox"
+    #saleBox
+    [checked]="onSale()"
+    (change)="onSale.set(saleBox.checked)"
+  />
+  On sale only
+</label>
+
+<div class="games-grid">
+  @for (game of filteredGames(); track game.id) {
+    <app-card [game]="game"></app-card>
+  }
+</div>
