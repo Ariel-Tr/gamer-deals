@@ -15,22 +15,19 @@ return games.filter ((game) => game.title === lowerCase);
  * @description filters for games that are on sale
  */
 export const getSales=(games:IGame[])=>{
-  return games.filter((game)=>game.normalPrice >= game.salePrice );
-
-
-
+  return games.filter((game)=>onSale(game.normalPrice,game.salePrice) );
 }
 /**
  * @description calculates discount percentage
  */
-export const discountPerc=()=>{
-
+export const discountPerc=(normalPrice:number,salePrice:number)=>{
+return salePrice/normalPrice*100;
 }
 
 /**
  * @description basic check for if a objects values means that they are on sale
  * it's unnecesary and technically slows down the program but makes it slightly more readible
  */
-export const onSale=() =>{
-
+export const onSale=(normalPrice:number,salePrice:number) =>{
+  return normalPrice >= salePrice
 }
