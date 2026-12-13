@@ -1,4 +1,5 @@
 import { IGame } from "../data/test.data";
+import { discountPerc, onSale } from "../helpers/discount-queries.helper";
 
 export class Game implements IGame {
    #id !:number;
@@ -32,6 +33,13 @@ export class Game implements IGame {
     return this.#store;
   }
 
+  get onSale(){
+    return onSale(this.normalPrice,this.salePrice);
+  }
+
+  get discountPerc(){
+    return discountPerc(this.normalPrice,this.salePrice);
+  }
 
   set id (id:number){
     this.#id =id;
