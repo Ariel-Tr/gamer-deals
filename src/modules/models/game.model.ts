@@ -1,6 +1,6 @@
 import { IGame } from "../data/test.data";
 
-export class Game {
+export class Game implements IGame {
    #id !:number;
    #title!:string;
    #normalPrice!: number;
