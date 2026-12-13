@@ -1,5 +1,22 @@
-<div class="card">
-  <h3>{{game.title}}</h3>
+<div class="card" [class.on-sale]="game.onSale">
+  <div class="card-header">
+    <h3>{{ game.title }}</h3>
+    @if (game.onSale) {
+      <div class="sale-tag">
+        <span class="badge badge-sale">ON SALE</span>
+        <span class="discount">{{ 100 - game.discountPerc | number: '1.0-0' }}% off</span>
+      </div>
+    }
+  </div>
 
+  <p class="store">{{ game.store }}</p>
 
+  <div class="prices">
+    @if (game.onSale) {
+      <span class="price price-normal">{{ game.normalPrice | currency }}</span>
+      <span class="price price-sale">{{ game.salePrice | currency }}</span>
+    } @else {
+      <span class="price price-sale">{{ game.normalPrice | currency }}</span>
+    }
+  </div>
 </div>

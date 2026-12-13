@@ -1,10 +1,74 @@
 .card {
-	background-color: var(--color-background-secondary);
-	padding: 8px;
-	border-radius: var(--border-radius);
+  background-color: var(--color-background-secondary, #f4f4f6);
+  padding: 12px;
+  border-radius: var(--border-radius, 8px);
+  border: 1px solid transparent;
+
+  &.on-sale {
+    border-color: #2e9e5b;
+  }
 
   &.disabled {
-		opacity: 0.5;
-		pointer-events: none;
-	}
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sale-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.discount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2e9e5b;
+}
+
+.badge-sale {
+  background-color: #2e9e5b;
+  color: #fff;
+}
+
+.store {
+  margin: 4px 0 8px;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-normal {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.price-sale {
+  font-size: 1.25rem;
+  font-weight: 700;
 }
