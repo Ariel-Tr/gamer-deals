@@ -13,6 +13,7 @@ return games.filter ((game) => game.title === lowerCase);
 
 /**
  * @description filters for games that are on sale
+ * @deprecated moved to a class structure which has a getter from which one can
  */
 export const getSales=(games:IGame[])=>{
   return games.filter((game)=>onSale(game.normalPrice,game.salePrice) );
