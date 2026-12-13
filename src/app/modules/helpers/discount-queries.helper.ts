@@ -30,5 +30,5 @@ return salePrice/normalPrice*100;
  * it's unnecesary and technically slows down the program but makes it slightly more readible
  */
 export const onSale=(normalPrice:number,salePrice:number) =>{
-  return normalPrice >= salePrice
+  return normalPrice > salePrice
 }
