@@ -1,14 +1,15 @@
 import { IGame } from "../data/test.data";
+import { Game } from "../models/game.model";
 
 /**
  * @description search games titles case-insensitively
  * @returns {string | null}
  */
-export const searchClean=(input: string, games:IGame[]) =>{
-if (!input) return null;//TODO: check later if a '0' is seen as falsey for an int it is
+export const searchClean=(input: string, games:Game[]):Game[] =>{
+if (!input && input!=='0') return games;//TODO: check later if a '0' is seen as falsey for an int it is
 
 const lowerCase =input.toLowerCase();
-return games.filter ((game) => game.title === lowerCase);
+return games.filter ((game) => game.title.toLowerCase().includes(lowerCase));
 }
 
 /**

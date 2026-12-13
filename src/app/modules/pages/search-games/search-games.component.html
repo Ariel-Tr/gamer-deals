@@ -1,6 +1,16 @@
 <h1>Welcome to Dealfinder</h1>
 
-@for (game of games; track $index) {
-<app-card [game]="game"></app-card>
-}
+<input
+  class="search-input"
+  type="search"
+  #box
+  placeholder="Search games"
+  [value]="search()"
+  (input)="search.set(box.value)"
+/>
 
+<div class="games-grid">
+  @for (game of filteredGames(); track game.id) {
+    <app-card [game]="game"></app-card>
+  }
+</div>
