@@ -1,1 +1,6 @@
-<p>search-games works!</p>
+<h1>Welcome to Dealfinder</h1>
+
+@for (game of games; track $index) {
+<app-card [game]="game"></app-card>
+}
+
