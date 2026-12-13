@@ -1,16 +1,23 @@
+import { IGame } from "../data/test.data";
+
 /**
- * @description search game titles case-insensitively
+ * @description search games titles case-insensitively
  * @returns {string | null}
  */
-export const searchClean=(input: string) =>{
+export const searchClean=(input: string, games:IGame[]) =>{
 if (!input) return null;//TODO: check later if a '0' is seen as falsey for an int it is
- const lowerCase =input.toLowerCase();
+
+const lowerCase =input.toLowerCase();
+return games.filter ((game) => game.title === lowerCase);
 }
 
 /**
  * @description filters for games that are on sale
  */
-export const getSales=()=>{
+export const getSales=(games:IGame[])=>{
+  return games.filter((game)=>game.normalPrice >= game.salePrice );
+
+
 
 }
 /**
