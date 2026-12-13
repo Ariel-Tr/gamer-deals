@@ -2,9 +2,9 @@
  * @description search game titles case-insensitively
  * @returns {string | null}
  */
-export const search=(input: string) =>{
+export const searchClean=(input: string) =>{
 if (!input) return null;//TODO: check later if a '0' is seen as falsey for an int it is
-return input.replace(/[A-Z]/g, (match) => `${match.toLowerCase()}`)
+ const lowerCase =input.toLowerCase();
 }
 
 /**
